@@ -14,14 +14,14 @@ PORTFOLIO.estudos = PORTFOLIO.estudos || {};
 PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
   resumo: [
     'O Passe é um sistema de controle de acesso: o morador abre a catraca lendo no celular um QR Code dinâmico exibido no terminal da catraca (ESP32 ou simulador web), ou aproximando uma tag NFC. A API decide cada tentativa, conferindo a autorização, o horário, o limite de usos e se a pessoa está perto da catraca.',
-    'Feito em equipe na ABP do 4º semestre, o projeto junta app Flutter, API Node.js/TypeScript com Prisma e PostgreSQL, mensageria MQTT, firmware ESP32 e CI/CD no GitHub Actions. Na Sprint 2 (até 11/11), o app ficou completo nos quatro perfis e o sistema passou a rodar na nuvem; a montagem do terminal físico fica para a Sprint 3.',
+    'Feito em equipe na ABP do 4º semestre, o projeto junta app Flutter, API Node.js/TypeScript com Prisma e PostgreSQL, mensageria MQTT, firmware ESP32 e CI/CD no GitHub Actions. Em quatro sprints, de outubro a 25/11, o app ficou completo nos quatro perfis, o sistema passou a rodar na nuvem, o terminal foi montado com display OLED e testado de ponta a ponta, e o celular Android passou a servir de chave NFC, ainda em teste.',
   ],
   problema: 'Prédios e condomínios precisam controlar quem passa em cada catraca, em que horário, quantas vezes e se a pessoa está mesmo no local. Hoje isso depende de portaria manual ou de crachás, que podem ser emprestados.',
-  solucao: 'Toda a decisão fica na API. O terminal (ESP32 ou simulador web) exibe um QR assinado com HMAC, de uso único, trocado a cada 10 s; o app Flutter lê o código e envia o token, a localização do celular e o JWT do usuário. A API confere assinatura, validade, cadastro, autorização (período, horário e usos) e distância, registra o evento e manda ABRIR ou NEGAR ao terminal por MQTT, com consulta HTTP de reserva. A tag NFC passa pelas mesmas regras.',
+  solucao: 'Toda a decisão fica na API. O terminal (ESP32 ou simulador web) exibe um QR assinado com HMAC, de uso único, trocado a cada 10 s; o app Flutter lê o código e envia o token, a localização do celular e o JWT do usuário. A API confere assinatura, validade, cadastro, autorização (período, horário e usos) e distância, registra o evento e manda ABRIR ou NEGAR ao terminal por MQTT, com consulta HTTP de reserva. A tag NFC e o celular usado como chave passam pelas mesmas regras.',
   funcionalidades: [
     {
       titulo: 'Login por e-mail ou CPF',
-      descricao: 'Sessão com JWT guardado em armazenamento seguro; o app restaura a sessão ao abrir e leva cada perfil ao seu menu.',
+      descricao: 'Sessão com JWT guardado em armazenamento seguro; o app restaura a sessão ao abrir e leva cada perfil ao seu menu. Quem não tem conta pede o cadastro pelo app, e a portaria libera.',
       estado: 'implementado',
     },
     {
@@ -45,6 +45,11 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
       estado: 'implementado',
     },
     {
+      titulo: 'Celular Android como chave NFC',
+      descricao: 'O celular emula um cartão (HCE) e assina, com uma chave que não sai do aparelho, um desafio ligado ao QR da catraca naquele momento. Backend, firmware e app testados por software; falta o teste com um celular de verdade no kit (PR #25).',
+      estado: 'parcial',
+    },
+    {
       titulo: 'Decisão em tempo real via MQTT',
       descricao: 'A API publica a decisão no tópico do terminal (QoS 1); se o broker cair, o terminal consulta a decisão por HTTP.',
       estado: 'implementado',
@@ -66,12 +71,12 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     },
     {
       titulo: 'Gestão pela equipe no app',
-      descricao: 'Painel, usuários, visitantes, locais, autorizações com filtros e cancelamento, tags NFC, terminais e relatórios, para o administrador e para a portaria (PRs #20 e #22).',
+      descricao: 'Painel, usuários, visitantes, locais, autorizações com filtros e cancelamento, tags NFC, terminais, relatórios agregados no servidor, comunicados e configurações do condomínio, para o administrador e para a portaria (PRs #20, #22 e #25).',
       estado: 'implementado',
     },
     {
       titulo: 'Área do morador e do visitante',
-      descricao: 'Início, minhas autorizações e detalhe, histórico, acessos negados, perfil, minha tag NFC (com bloqueio pela própria pessoa) e ajuda (PR #22).',
+      descricao: 'Início com o último comunicado, minhas autorizações e detalhe, histórico, acessos negados, perfil, minha tag NFC (com bloqueio pela própria pessoa) e ajuda (PR #22). O morador também convida visitantes, só para as catracas e o período dele (PR #25).',
       estado: 'implementado',
     },
     {
@@ -81,12 +86,12 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     },
     {
       titulo: 'Terminal físico ESP32',
-      descricao: 'Firmware que desenha o QR, lê NFC e aciona relé, LEDs e buzzer, com teste de bancada e guia de montagem passo a passo; compila no CI, mas montar o kit e confirmar o firmware no hardware ficou para a Sprint 3.',
-      estado: 'parcial',
+      descricao: 'Kit montado com display OLED 0,96", leitor NFC e LEDs: mostra o QR, lê a tag e exibe liberado ou negado. Na Sprint 3, o acesso por QR e por NFC passou do app ao ESP32; a leitura do QR do OLED pela câmera do celular era o teste que faltava.',
+      estado: 'implementado',
     },
     {
       titulo: 'CI/CD e deploy na nuvem',
-      descricao: 'GitHub Actions com 7 jobs (API, integração com Postgres, broker MQTT, firmware, app e imagem Docker); a API roda no Render, o banco no Neon e o broker no EMQX Cloud.',
+      descricao: 'GitHub Actions com 7 jobs (API, integração com Postgres, broker MQTT, firmware, app e imagem Docker); a API roda no Render, o banco no Neon e o broker no EMQX Cloud. Na Sprint 4, a versão do Flutter ficou fixa no CI, que estava vermelho desde 11/11 por uma atualização da ferramenta.',
       estado: 'implementado',
     },
   ],
@@ -95,13 +100,13 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     componentes: [
       {
         nome: 'App móvel',
-        tecnologia: 'Flutter · Dart · Material 3 · mobile_scanner · geolocator',
-        responsabilidade: 'Interface por perfil, sessão JWT, leitura do QR da catraca e envio da localização para a decisão.',
+        tecnologia: 'Flutter · Dart · Material 3 · mobile_scanner · geolocator · Kotlin (HCE)',
+        responsabilidade: 'Interface por perfil, sessão JWT, leitura do QR da catraca e envio da localização para a decisão; no Android, responde ao leitor NFC como se fosse um cartão.',
       },
       {
         nome: 'API REST',
         tecnologia: 'Node.js · TypeScript · Express · zod · JWT',
-        responsabilidade: 'Módulos de autenticação, usuários, locais, autorizações, acesso, eventos e terminais, com um validador único para QR e NFC.',
+        responsabilidade: 'Módulos de autenticação, usuários, locais, autorizações, acesso, eventos, terminais, celulares, visitantes, comunicados, configurações e relatórios, com um validador único para QR, tag e celular.',
       },
       {
         nome: 'Persistência',
@@ -115,8 +120,8 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
       },
       {
         nome: 'Terminal IoT',
-        tecnologia: 'ESP32 · C++/Arduino (PlatformIO) · MFRC522 · display',
-        responsabilidade: 'Busca e desenha o QR a cada 10 s, lê tags NFC, aciona relé, LEDs e buzzer e envia heartbeat.',
+        tecnologia: 'ESP32 · C++/Arduino (PlatformIO) · MFRC522 · OLED SSD1306',
+        responsabilidade: 'Busca e desenha o QR a cada 10 s, lê tags NFC e o celular como chave, mostra o resultado no display e nos LEDs e envia heartbeat.',
       },
       {
         nome: 'Simulador e console web',
@@ -133,34 +138,34 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
   stack: [
     {
       categoria: 'Mobile',
-      itens: ['Flutter', 'Dart', 'Material 3', 'flutter_secure_storage', 'mobile_scanner', 'geolocator'],
+      itens: ['Flutter', 'Dart', 'Material 3', 'flutter_secure_storage', 'mobile_scanner', 'geolocator', 'Kotlin (HCE)'],
     },
     { categoria: 'Back-end', itens: ['Node.js', 'TypeScript', 'Express', 'Prisma', 'zod', 'JWT'] },
     { categoria: 'Banco de dados', itens: ['PostgreSQL', 'Neon'] },
     {
       categoria: 'IoT e mensageria',
-      itens: ['ESP32', 'PlatformIO', 'MFRC522 (NFC)', 'MQTT', 'Mosquitto', 'EMQX Cloud'],
+      itens: ['ESP32', 'PlatformIO', 'MFRC522 (NFC)', 'OLED SSD1306', 'MQTT', 'Mosquitto', 'EMQX Cloud'],
     },
     { categoria: 'Testes e qualidade', itens: ['flutter_test', 'Vitest', 'Supertest', 'ESLint'] },
     { categoria: 'DevOps', itens: ['Docker', 'Docker Compose', 'GitHub Actions', 'Render'] },
   ],
   linguagens: {
-    Dart: 469158,
-    TypeScript: 150315,
-    JavaScript: 68153,
+    Dart: 675702,
+    TypeScript: 247375,
+    JavaScript: 85143,
     C: 66165,
-    'C++': 46252,
+    'C++': 59594,
     CMake: 19825,
+    Kotlin: 10462,
     CSS: 9907,
-    HTML: 7046,
+    Shell: 8908,
+    HTML: 7484,
     PowerShell: 2903,
     Swift: 2534,
     Dockerfile: 2435,
-    Shell: 2374,
-    Kotlin: 124,
     'Objective-C': 38,
   },
-  linguagensData: '2026-11-12',
+  linguagensData: '2026-11-26',
   contribuicoes: [
     {
       area: 'Mobile · UI',
@@ -229,29 +234,54 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     },
     {
       area: 'IoT · Hardware',
-      titulo: 'Teste de bancada e guia de montagem do terminal',
-      descricao: 'Para montar o terminal sem confundir fio errado com bug no código, escrevi um firmware separado que testa LEDs, buzzer, relé, display e leitor NFC um de cada vez pelo monitor serial, sem Wi-Fi nem servidor, e um guia de montagem em HTML com o mapa das ligações, teste no fim de cada etapa e conferência fio a fio. Depois reorganizei o código do terminal na pasta arduino/ e ajustei o CI e os scripts para o novo caminho.',
+      titulo: 'Montagem e teste do kit do terminal',
+      descricao: 'Na Sprint 2, para montar o terminal sem confundir fio errado com bug no código, escrevi um firmware de bancada que testa cada peça isolada pelo monitor serial, sem Wi-Fi nem servidor, e um guia de montagem em HTML com teste no fim de cada etapa. Na Sprint 3, montei o kit com um display OLED no lugar do TFT, refiz o guia (4 etapas e 17 fios em vez de 23), corrigi o firmware, que não desenhava nada no OLED, e testei o terminal de ponta a ponta contra a API: QR e tag liberados, negados fora do horário ou sem cadastro, e o terminal parando na hora quando o administrador troca a chave dele (PR #24).',
       evidencias: [
+        'PR #24',
         '8ab4e2f',
-        'b16b94e',
-        'arduino/testes/bancada/teste_bancada.cpp',
+        '98a1d10',
+        'arduino/src/tela.cpp',
         'docs/montagem-terminal.html',
+      ],
+    },
+    {
+      area: 'Mobile · IoT',
+      titulo: 'Celular Android como chave NFC',
+      descricao: 'O leitor da catraca só lê cartões, e o Android sorteia um UID novo a cada aproximação, então o celular não podia ser cadastrado como uma tag. Fiz o app emular um cartão (HCE): na ativação, o celular cria um par de chaves no Keystore e manda só a chave pública para a API; na catraca, o terminal entrega ao celular o resumo do QR da tela, o celular assina e a API confere a assinatura antes de aplicar as regras de sempre. Escrevi o serviço em Kotlin, a conversa com o celular no firmware, o módulo de celulares na API e os testes. O protocolo foi validado por software; o teste com um celular de verdade ficou pendente, porque o meu não tem NFC.',
+      evidencias: [
+        'd923171',
+        'frontend/android/app/src/main/kotlin/com/example/public_app/PasseHceService.kt',
+        'arduino/src/celular.cpp',
+        'backend/src/modules/phones/phone-signature.ts',
+        'docs/documentacao-tecnica/celular-nfc.md',
+      ],
+    },
+    {
+      area: 'Full stack',
+      titulo: 'Telas que faltavam e fechamento para a apresentação',
+      descricao: 'Na Sprint 4, troquei as últimas opções "em construção" por telas de verdade, cada uma com a sua rota na API: convites de visitantes pelo morador (limitados às catracas e ao período dele), comunicados, configurações do condomínio, pedido de cadastro liberado pela portaria e relatórios agregados no servidor. Também deixei o CI verde de novo, corrigi a chave do terminal que o seed sobrescrevia, dobrei o tamanho de cada módulo do QR no OLED e criei scripts para gravar o terminal e abrir o app no celular com HTTPS. O PR #25 fechou com 171 testes na API e 363 no app.',
+      evidencias: [
+        'PR #25',
+        'f900cf5',
+        'backend/src/modules/visitors/visitors.service.ts',
+        'frontend/lib/views/resident/meus_visitantes_view.dart',
+        'docs/apresentacao/relatorio-modificacoes.md',
       ],
     },
     {
       area: 'Documentação',
       titulo: 'Documentação, backlog e apresentação',
-      descricao: 'Versionei os artefatos de design e arquitetura (Design.pdf, Fluxo.pdf e diagramas de sequência e ER), escrevi a revisão de integração front × back, o backlog da sprint com estimativas e decisões e o guia de apresentação da validação por QR. Na Review da Sprint 2, escrevi o resumo da sprint, com o comparativo Sprint 1 × Sprint 2, a conferência dos critérios de aceite de cada épico contra o código da main e o que fica para a Sprint 3.',
+      descricao: 'Versionei os artefatos de design e arquitetura (Design.pdf, Fluxo.pdf e diagramas de sequência e ER), escrevi a revisão de integração front × back, o backlog da sprint com estimativas e decisões e o guia de apresentação da validação por QR. Nas Reviews das Sprints 2 e 3, escrevi o resumo de cada sprint, com o comparativo com a anterior, a conferência dos critérios de aceite contra o código da main e o que fica para a próxima. Para a apresentação aberta de 25/11, escrevi o roteiro para os visitantes e o relatório do que mudou no dia.',
       evidencias: [
         'a594c99',
         'd23f31a',
         'docs/sprint-2/novidades-sprint-2.md',
-        'docs/backlog-sprint.md',
-        'docs/apresentacao-validacao-qr.md',
+        'docs/sprint-3/novidades-sprint-3.md',
+        'docs/apresentacao/roteiro-visitantes.md',
       ],
     },
   ],
-  metodologia: 'Trabalho ágil em sprints com Sprint Review. Na Sprint 1, as histórias de usuário viraram issues do GitHub ("Como… quero… para…"), com tasks e critérios de aceite; na Sprint 2, a gestão foi para o Trello, com 7 épicos, 17 histórias de usuário, 8 histórias técnicas e critérios de aceite conferidos contra o código da main na Review. Escrevi o backlog da sprint, com uma sugestão de divisão em frentes e estimativas P/M/G. Pela política do README, cada pessoa trabalha na sua branch (a minha: dev-thiago) e abre PR para a main com o CI verde. Alguns commits, meus e de um colega, registram coautoria de assistente de IA (Claude).',
+  metodologia: 'Trabalho ágil em sprints com Sprint Review. Na Sprint 1, as histórias de usuário viraram issues do GitHub ("Como… quero… para…"), com tasks e critérios de aceite; a partir da Sprint 2, a gestão foi para o Trello, com épicos, histórias de usuário, histórias técnicas e critérios de aceite conferidos contra o código da main em cada Review (na Sprint 2, 7 épicos, 17 histórias de usuário e 8 técnicas). Escrevi o backlog da sprint, com uma sugestão de divisão em frentes e estimativas P/M/G. Pela política do README, cada pessoa trabalha na sua branch (a minha: dev-thiago) e abre PR para a main com o CI verde. Alguns commits, meus e de um colega, registram coautoria de assistente de IA (Claude).',
   sprints: [
     {
       nome: 'Sprint 1',
@@ -276,10 +306,23 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     },
     {
       nome: 'Sprint 3',
-      periodo: 'a partir de 12 nov. 2026 · próxima',
-      objetivo: 'Montar o kit, confirmar o firmware rodando no ESP32 e completar os critérios de aceite que ainda faltam.',
+      periodo: '12–24 nov. 2026',
+      objetivo: 'Documentação técnica completa, diagramas UML e o kit do terminal montado e testado.',
       entregas: [
-        'Planejado: receptor GPS no terminal, diagramas de casos de uso, componentes e sequência, eficiência energética do terminal e "Entrar com NFC" no app',
+        'Nove documentos técnicos: API, app, back-end, banco, Docker e CI/CD, firmware, instalação, MQTT e QR/NFC (Eric)',
+        'Diagramas de casos de uso, classes, sequência, atividade e componentes (Vinícius)',
+        'Kit do terminal com OLED montado e testado de ponta a ponta, guia de montagem refeito e correções do firmware (PR #24), mais o resumo e os roteiros da Review (Thiago)',
+      ],
+    },
+    {
+      nome: 'Sprint 4',
+      periodo: 'até 25 nov. 2026 · apresentação aberta',
+      objetivo: 'Fechar o sistema para a apresentação: CI verde, nenhuma tela "em construção" e o terminal pronto para a sala.',
+      entregas: [
+        'Celular Android como chave NFC, testado por software (Thiago)',
+        'Convites de visitantes, comunicados, configurações, pedido de cadastro e relatórios agregados, com as rotas na API (PR #25) (Thiago)',
+        'CI verde de novo, QR do OLED com o dobro do tamanho por módulo, scripts da demonstração e roteiro para os visitantes (PR #25) (Thiago)',
+        'Não entraram no código: receptor GPS no terminal e eficiência energética',
       ],
     },
   ],
@@ -287,7 +330,7 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     {
       nome: 'Thiago Nunes Alves do Prado',
       github: 'MyNameisNunes',
-      papel: 'App Flutter (base visual, integração, fluxo de QR e telas dos quatro perfis), correções na API e apoio ao terminal (teste de bancada e guia de montagem)',
+      papel: 'App Flutter (base visual, integração, fluxo de QR, telas dos quatro perfis e celular como chave NFC), rotas e correções na API, montagem do kit do terminal e resumos das sprints',
     },
     {
       nome: 'Davi Snaider Mendoza',
@@ -302,12 +345,12 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     {
       nome: 'Vinícius de Oliveira',
       github: 'ViniciusLedro',
-      papel: 'Documentação de arquitetura, infraestrutura e modelo de dados',
+      papel: 'Arquitetura, infraestrutura, modelo de dados e diagramas UML',
     },
     {
       nome: 'Eric França',
       github: 'Ericfranca90',
-      papel: 'Documentação da API e do back-end',
+      papel: 'Documentação técnica: API, back-end, app, banco, Docker, firmware, MQTT e QR/NFC',
     },
   ],
   desafios: [
@@ -337,7 +380,19 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     },
     {
       desafio: 'Montar o terminal sem saber se uma falha vem do fio ou do código.',
-      abordagem: 'Separei os testes: um firmware de bancada liga cada peça isolada (LEDs, buzzer, relé, display e NFC) pelo monitor serial, sem Wi-Fi nem servidor, e o guia de montagem tem um teste no fim de cada etapa e uma conferência fio a fio antes de ligar o terminal no sistema.',
+      abordagem: 'Separei os testes: um firmware de bancada liga cada peça isolada (LEDs, buzzer, relé, display e NFC) pelo monitor serial, sem Wi-Fi nem servidor, e o guia de montagem tem um teste no fim de cada etapa e uma conferência fio a fio antes de ligar o terminal no sistema. Na montagem, isso mostrou que o leitor NFC respondia um valor diferente a cada leitura por falta de solda na barra de pinos, e não por erro no código.',
+    },
+    {
+      desafio: 'O display OLED ficava preto com o firmware do terminal.',
+      abordagem: 'O código usava 0xFFFF como branco, que é o branco do TFT; no SSD1306 o branco é 1, e com 0xFFFF nada era desenhado. Corrigi a cor, fiz o título diminuir a fonte quando não cabe nos 128 px e criei uma versão do teste de bancada só para o OLED.',
+    },
+    {
+      desafio: 'O QR ficava com uns 6 mm no OLED, pequeno demais para a câmera.',
+      abordagem: 'O token de 78 caracteres pedia um QR de 33×33 módulos, e os 64 pontos de altura do OLED davam só 1 ponto por módulo. Encurtei a assinatura HMAC em 1 byte (continua com 112 bits, para um código que vale 30 s): com 77 caracteres e correção L, o QR cabe em 29×29, com 2 pontos por módulo. Antes de gravar na placa, desenhei a tela do OLED no PC com o mesmo código do firmware e li a imagem com um decodificador em 12 condições de resolução e foco.',
+    },
+    {
+      desafio: 'O CI da main ficou vermelho duas semanas sem nenhuma mudança no app.',
+      abordagem: 'O workflow usava o Flutter stable sem versão, e a 3.50 passou a acusar 62 avisos no flutter analyze. Fixei a versão 3.47.8 nos dois workflows, a mesma da máquina de desenvolvimento, e o CI da main voltou a passar no merge do PR #25.',
     },
   ],
   aprendizados: [
@@ -348,6 +403,8 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     'Pensar acessibilidade desde o tema: contraste WCAG AA e alvos de toque de 56 dp.',
     'Com hardware, testar cada peça isolada antes de integrar poupa horas procurando defeito no lugar errado.',
     'Conferir os critérios de aceite contra o código da main, e não contra a lista de tarefas, mostra o que de fato falta entregar.',
+    'Fixar a versão das ferramentas no CI: uma atualização do Flutter deixou a main vermelha sem nenhuma mudança no nosso código.',
+    'Validar no computador o que dá para validar sem a placa, como desenhar e decodificar o QR do OLED, antes de depender do hardware.',
   ],
   galeria: [
     {
@@ -410,17 +467,17 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
       src: 'assets/img/projetos/abp-4dsm-2026-2/guia-montagem-mapa-g.webp',
       mini: 'assets/img/projetos/abp-4dsm-2026-2/guia-montagem-mapa-m.webp',
       largura: 1440,
-      altura: 900,
-      alt: 'Guia de montagem do terminal: mapa de todas as ligações entre ESP32, display, leitor NFC, relé, LEDs e buzzer',
-      legenda: 'Guia de montagem do terminal que fiz na Sprint 2: mapa completo das ligações.',
+      altura: 990,
+      alt: 'Guia de montagem do terminal: mapa de todas as ligações entre ESP32, display OLED, leitor NFC e LEDs',
+      legenda: 'Guia de montagem do terminal, refeito na Sprint 3 para o kit com OLED: mapa completo das ligações.',
     },
     {
       src: 'assets/img/projetos/abp-4dsm-2026-2/guia-montagem-etapa-display-g.webp',
       mini: 'assets/img/projetos/abp-4dsm-2026-2/guia-montagem-etapa-display-m.webp',
       largura: 1440,
       altura: 900,
-      alt: 'Guia de montagem do terminal: etapa do display, com a ordem dos fios e uma lista para marcar',
-      legenda: 'Etapa do display no guia de montagem: ordem dos fios, teste rápido e o que fazer se falhar.',
+      alt: 'Guia de montagem do terminal: etapa do display OLED, com o alerta de pinos trocados e a ordem dos fios para marcar',
+      legenda: 'Etapa do display no guia de montagem: alerta de pinos trocados e a ordem dos fios.',
     },
   ],
   links: [
@@ -437,9 +494,30 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
       destaque: true,
     },
     {
+      rotulo: 'PR #24: kit do terminal com OLED',
+      url: 'https://github.com/CRIMS0NC0DE/4DSM-ABP-2026-2/pull/24',
+      icone: 'pr',
+    },
+    {
+      rotulo: 'PR #25: fechamento para a apresentação',
+      url: 'https://github.com/CRIMS0NC0DE/4DSM-ABP-2026-2/pull/25',
+      icone: 'pr',
+      destaque: true,
+    },
+    {
+      rotulo: 'Resumo da Sprint 3',
+      url: 'https://github.com/CRIMS0NC0DE/4DSM-ABP-2026-2/blob/main/docs/sprint-3/novidades-sprint-3.md',
+      icone: 'relogio',
+    },
+    {
       rotulo: 'Resumo da Sprint 2',
       url: 'https://github.com/CRIMS0NC0DE/4DSM-ABP-2026-2/blob/main/docs/sprint-2/novidades-sprint-2.md',
       icone: 'relogio',
+    },
+    {
+      rotulo: 'Celular como chave NFC',
+      url: 'https://github.com/CRIMS0NC0DE/4DSM-ABP-2026-2/blob/main/docs/documentacao-tecnica/celular-nfc.md',
+      icone: 'celular',
     },
     {
       rotulo: 'Terminal: firmware e teste de bancada',
@@ -480,11 +558,14 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
     '# App Flutter',
     'cd frontend && flutter run -d chrome --dart-define=API_URL=http://localhost:3000',
     '',
+    '# App no celular (câmera e GPS pedem HTTPS)',
+    'bash scripts/app-no-celular.sh',
+    '',
     '# Sem hardware: simulador do terminal em /simulador/ e console web em /console/',
     '',
     '# Terminal ESP32 (PlatformIO)',
-    'cd arduino && pio run -e teste -t upload    # teste de bancada, sem Wi-Fi',
-    'cd arduino && pio run -e tft -t upload      # firmware com display ST7789',
+    'cd arduino && pio run -e teste-oled -t upload    # teste de bancada com o OLED, sem Wi-Fi',
+    'bash scripts/gravar-terminal.sh                  # firmware do kit (OLED) com o IP e o Wi-Fi da rede',
     '',
     '# Testes',
     'npm run lint && npm run typecheck && npm test    # back-end',

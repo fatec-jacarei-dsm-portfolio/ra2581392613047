@@ -7,7 +7,7 @@
    nome · tagline (descrição) · contribuicaoResumo (contribuição pessoal)
    · tecnologiasPrincipais · repo.url · semestre ("4DSM – 2º Sem. 2026")
    Conteúdo conferido nos repositórios do GitHub em 03/11/2026
-   (ABP do 4º semestre atualizado em 12/11/2026, após a Sprint 2).
+   (ABP do 4º semestre atualizado em 26/11/2026, após a Sprint 4).
    ========================================================================== */
 window.PORTFOLIO = window.PORTFOLIO || {};
 
@@ -22,8 +22,8 @@ PORTFOLIO.projetos = [
     tagline: 'Controle de acesso a catracas por QR Code dinâmico e NFC, com app Flutter, API Node.js e terminal ESP32.',
     contexto: 'ABP · 4º semestre DSM · Fatec Jacareí',
     periodo: 'out.–nov. 2026',
-    status: { tipo: 'andamento', rotulo: 'Em desenvolvimento' },
-    papel: 'Dev Team · front-end mobile (Flutter)',
+    status: { tipo: 'concluido', rotulo: 'Encerrado' },
+    papel: 'Dev Team · app Flutter e terminal IoT',
     repo: { full: 'CRIMS0NC0DE/4DSM-ABP-2026-2', url: 'https://github.com/CRIMS0NC0DE/4DSM-ABP-2026-2' },
     capa: {
       src: 'assets/img/projetos/abp-4dsm-2026-2/prototipo-fluxo-g.webp',
@@ -35,16 +35,16 @@ PORTFOLIO.projetos = [
       legenda: 'Protótipo do fluxo principal do app (docs/Design.pdf do repositório).',
     },
     tecnologiasPrincipais: ['Flutter', 'Dart', 'Node.js', 'TypeScript', 'PostgreSQL', 'MQTT', 'ESP32'],
-    contribuicaoResumo: 'Trabalhei principalmente no app Flutter: montei a base do app (arquitetura, tema Material 3 acessível e componentes), integrei as telas à API REST com sessão JWT e entreguei o fluxo de acesso por QR Code (PR #17) e as telas dos quatro perfis, com as mudanças no back-end que elas pediam (PR #22). Na Sprint 2, fiz também o teste de bancada e o guia de montagem do terminal ESP32.',
+    contribuicaoResumo: 'Trabalhei principalmente no app Flutter: montei a base do app (arquitetura, tema Material 3 acessível e componentes), integrei as telas à API REST com sessão JWT e entreguei o fluxo de acesso por QR Code (PR #17) e as telas dos quatro perfis, com as mudanças no back-end que elas pediam (PR #22). Na Sprint 3, montei e testei o kit do terminal ESP32 com display OLED (PR #24); na Sprint 4, fiz o celular Android funcionar como chave NFC e fechei o sistema para a apresentação, com as telas que faltavam, as rotas novas na API e o CI verde de novo (PR #25).',
     estatisticas: {
-      commits: 37,
-      commitsObs: '30 sem contar merge',
-      prs: 2,
-      linhasAdicionadas: 20127,
-      linhasRemovidas: 1554,
+      commits: 45,
+      commitsObs: '36 sem contar merge',
+      prs: 4,
+      linhasAdicionadas: 31862,
+      linhasRemovidas: 2304,
       primeiroCommit: '2026-10-14',
-      ultimoCommit: '2026-11-11',
-      fonte: 'Contagem pelo histórico git de todas as branches (contas MyNameisNunes e tnunes-kz), sem lockfiles, arquivos gerados nem documentos gerados automaticamente.',
+      ultimoCommit: '2026-11-25',
+      fonte: 'Contagem pelo histórico git de todas as branches (contas MyNameisNunes e tnunes-kz), sem lockfiles, arquivos gerados, documentos gerados automaticamente nem bibliotecas de terceiros copiadas para o repositório.',
     },
     pessoas: 5,
   },

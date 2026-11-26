@@ -9,3 +9,9 @@
 **Portfólio Online**
 
 🔗 [Acesse o Portfólio](https://fatec-jacarei-dsm-portfolio.github.io/ra2581392613047/)
+
+---
+
+**Vídeo de apresentação (pitch de 1 minuto)**
+
+🎬 [Assista ao pitch no YouTube](COLE-AQUI-O-LINK-DO-YOUTUBE)
