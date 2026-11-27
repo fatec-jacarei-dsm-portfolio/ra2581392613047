@@ -281,7 +281,7 @@ PORTFOLIO.estudos['abp-4dsm-2026-2'] = {
       ],
     },
   ],
-  metodologia: 'Trabalho ágil em sprints com Sprint Review. Na Sprint 1, as histórias de usuário viraram issues do GitHub ("Como… quero… para…"), com tasks e critérios de aceite; a partir da Sprint 2, a gestão foi para o Trello, com épicos, histórias de usuário, histórias técnicas e critérios de aceite conferidos contra o código da main em cada Review (na Sprint 2, 7 épicos, 17 histórias de usuário e 8 técnicas). Escrevi o backlog da sprint, com uma sugestão de divisão em frentes e estimativas P/M/G. Pela política do README, cada pessoa trabalha na sua branch (a minha: dev-thiago) e abre PR para a main com o CI verde. Alguns commits, meus e de um colega, registram coautoria de assistente de IA (Claude).',
+  metodologia: 'Trabalho ágil em sprints com Sprint Review. Na Sprint 1, as histórias de usuário viraram issues do GitHub ("Como… quero… para…"), com tasks e critérios de aceite; a partir da Sprint 2, a gestão foi para o Trello, com épicos, histórias de usuário, histórias técnicas e critérios de aceite conferidos contra o código da main em cada Review (na Sprint 2, 7 épicos, 17 histórias de usuário e 8 técnicas). Escrevi o backlog da sprint, com uma sugestão de divisão em frentes e estimativas P/M/G. Pela política do README, cada pessoa trabalha na sua branch (a minha: dev-thiago) e abre PR para a main com o CI verde.',
   sprints: [
     {
       nome: 'Sprint 1',

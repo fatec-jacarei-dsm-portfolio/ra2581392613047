@@ -176,7 +176,7 @@ PORTFOLIO.estudos['iot-project-arcade'] = {
       evidencias: ['975874a', 'README.md', 'docs/', 'prints/'],
     },
   ],
-  metodologia: 'Desenvolvimento individual, sem sprints documentadas: 6 commits entre 29/09 e 04/10/2026, começando pela importação do sistema base, seguida da documentação técnica, da primeira entrega do ESP32 (branch esp32-painel-iot, integrada pelo PR #1) e, direto na main, do joystick como teclado e da correção do relógio (a5a3b40). A validação foi manual e ponta a ponta em hardware real (ESP32 WROOM-32 e Raspberry Pi com Batocera). Dois commits registram coautoria do assistente de IA Claude, e o PR #1 foi gerado com o Claude Code.',
+  metodologia: 'Desenvolvimento individual, sem sprints documentadas: 6 commits entre 29/09 e 04/10/2026, começando pela importação do sistema base, seguida da documentação técnica, da primeira entrega do ESP32 (branch esp32-painel-iot, integrada pelo PR #1) e, direto na main, do joystick como teclado e da correção do relógio (a5a3b40). A validação foi manual e ponta a ponta em hardware real (ESP32 WROOM-32 e Raspberry Pi com Batocera).',
   sprints: [],
   equipe: [
     {
