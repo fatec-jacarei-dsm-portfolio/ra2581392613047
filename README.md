@@ -14,4 +14,4 @@
 
 **Vídeo de apresentação (pitch de 1 minuto)**
 
-🎬 [Assista ao pitch no YouTube](COLE-AQUI-O-LINK-DO-YOUTUBE)
+🎬 [Assista ao pitch no YouTube](https://youtu.be/LYoESkWUaA4)
